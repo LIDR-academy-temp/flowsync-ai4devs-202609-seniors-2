@@ -1,0 +1,51 @@
+# FlowSync — bases de datos de desarrollo y de pruebas.
+#
+# Credenciales de usar y tirar, solo para local: no son secretos y coinciden con
+# backend/.env.example (desarrollo) y backend/.env.test (pruebas).
+#
+# Los healthchecks comprueban por TCP (`-h 127.0.0.1`) y no por el socket Unix a
+# propósito: la primera vez que arranca, la imagen crea la base con un servidor
+# temporal que solo escucha en el socket y que luego reinicia. Un `pg_isready`
+# por socket daría «sano» en mitad de esa inicialización; por TCP no responde
+# hasta que el servidor definitivo está aceptando conexiones.
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: flowsync
+      POSTGRES_PASSWORD: flowsync
+      POSTGRES_DB: flowsync
+    ports:
+      - '54410:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -p 5432 -U flowsync -d flowsync']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  db-test:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: flowsync
+      POSTGRES_PASSWORD: flowsync
+      POSTGRES_DB: flowsync_test
+    ports:
+      - '54411:5432'
+    # Efímera a propósito: sin volumen, los datos viven en memoria y se pierden
+    # al parar el contenedor. Una batería que depende de lo que dejó la anterior
+    # no es una batería.
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -p 5432 -U flowsync -d flowsync_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  db-data:
