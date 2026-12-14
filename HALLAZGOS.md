@@ -1,28 +1,5 @@
-# Hallazgos
+# Hallazgos — Módulo 14
 
-Aquí van **las tres líneas** del ejercicio, una por cada punto de abajo. Es lo único que hay que
-traer hecho: una Parte A a medias con estas tres líneas escritas vale más que lo contrario, porque
-lo que se discute en el directo es dónde te chocaste.
-
-Escribe **una sola línea por punto**, con tus palabras y con lo que mediste, no con lo que suponías.
-
-## 1. Cuántas trazas y dónde se fue el tiempo
-
-Cuántas trazas distintas llegaron (`docker compose logs observability | grep "Trace ID" | sort -u | wc -l`)
-y qué tramo consumió más tiempo en la más lenta, con los datos que anotaste. Si no llegó ninguna, dilo.
-
--
-
-## 2. Qué cambiaste para que llegaran
-
-Qué cambiaste para conseguir que llegaran. Si al principio no aparecieron, explica cuál era el
-problema. Si funcionó al primer intento, indícalo también.
-
--
-
-## 3. Tu presupuesto de error
-
-Cuánto presupuesto de error obtuviste, en peticiones, y si te parece mucho o poco para un mes de
-uso real de FlowSync.
-
--
+1. **Trazas:** observé 12 trazas (59 spans: 12 Server y 47 Client), de las cuales 10 son peticiones de tareas; la más lenta global fue `POST /api/v1/auth/signup` (201.69 ms), fuera del SLO de tareas, cuyo tramo SQL más lento fue `select flowsync.users` (6.78 ms); la petición de tareas más lenta fue `GET /api/v1/tasks` (140.89 ms), con 30.19 ms acumulados en sus cuatro spans SQL; la consulta individual más lenta del conjunto fue `select flowsync.auth_access_tokens` (89.05 ms) en otra petición. Las duraciones se calcularon con los tiempos de inicio y fin registrados.
+2. **Instrumentación:** las trazas llegaron en el primer arranque del servidor instrumentado, sin pedir una corrección para su recepción; instalé el paquete oficial con `node ace add @adonisjs/otel`, mantuve la importación inicial y configuré OTLP/HTTP en localhost:4318 y el exportador debug detallado. Hubo un bloqueo del guardarraíl durante el commit (documentado en el registro de seguridad), no un fallo de exportación. El registro de usuario, las dos tareas y el cambio de estado se realizaron desde el navegador. Las pruebas del backend pasaron antes y después de instrumentarlo.
+3. **Presupuesto:** 200 peticiones incumplidas de 20.000 hipotéticas (1 %) en 28 días, un margen razonable para empezar pero que podría afectar a muchos usuarios si se concentra en pocas horas; no es una garantía de disponibilidad ni una medición mensual. Las 10 peticiones de tareas observadas estuvieron por debajo de 500 ms; el extracto revisado no incluía códigos HTTP y no permite afirmar cumplimiento del SLI completo. El volumen real deberá sustituir la hipótesis.
