@@ -50,5 +50,18 @@ services:
       retries: 30
       start_period: 5s
 
+  # Recolector de OpenTelemetry: recibe las trazas de la API y las vuelca en sus
+  # registros (exportador `debug`). Se arranca aparte, sin tocar las bases:
+  # `docker compose up -d observability`. `make db-up` no lo levanta.
+  observability:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ['--config=/etc/otelcol-contrib/config.yaml']
+    volumes:
+      - ./observability/collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      # Solo loopback: las trazas llevan rutas, cabeceras y consultas SQL.
+      - '127.0.0.1:4317:4317' # OTLP gRPC
+      - '127.0.0.1:4318:4318' # OTLP HTTP (el que usa la API)
+
 volumes:
   db-data:

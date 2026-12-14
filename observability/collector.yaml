@@ -1,0 +1,26 @@
+# Recolector de OpenTelemetry de desarrollo (servicio `observability` de
+# compose.yaml). Recibe trazas OTLP de la API y las escribe en sus propios
+# registros con el exportador `debug`; no las envía a ningún otro sitio.
+#
+# Dentro del contenedor escucha en 0.0.0.0 para que Docker pueda reenviarle el
+# tráfico; fuera, compose.yaml publica los puertos solo en 127.0.0.1.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  # `detailed`: cada tramo con su Trace ID, nombre, tipo y horas de inicio y
+  # fin. El nivel por defecto solo muestra un recuento.
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]

@@ -31,4 +31,11 @@ export default await Env.create(new URL('../', import.meta.url), {
   DB_USER: Env.schema.string(),
   DB_PASSWORD: Env.schema.secret(),
   DB_DATABASE: Env.schema.string(),
+
+  // Identidad del servicio en OpenTelemetry (config/otel.ts). `test` se añade a
+  // los valores del instalador para que .env.test y CI no se hagan pasar por
+  // desarrollo.
+  APP_NAME: Env.schema.string(),
+  APP_VERSION: Env.schema.string(),
+  APP_ENV: Env.schema.enum(['development', 'staging', 'production', 'test'] as const),
 })
