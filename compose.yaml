@@ -50,5 +50,23 @@ services:
       retries: 30
       start_period: 5s
 
+  # Observabilidad: Grafana + Loki + Tempo + Prometheus con un colector
+  # OpenTelemetry delante, todo en una imagen. Se levanta solo él con
+  # `docker compose up -d observability` (`make db-up` nombra sus servicios y no
+  # lo arranca). El backend le manda trazas, métricas y logs por OTLP.
+  #
+  # - 3000: la interfaz de Grafana.
+  # - 4317: recepción OTLP por gRPC.
+  # - 4318: recepción OTLP por HTTP.
+  #
+  # Solo loopback, como `db`: Grafana entra sin contraseña y la telemetría puede
+  # llevar datos de las peticiones.
+  observability:
+    image: grafana/otel-lgtm
+    ports:
+      - '127.0.0.1:3000:3000'
+      - '127.0.0.1:4317:4317'
+      - '127.0.0.1:4318:4318'
+
 volumes:
   db-data:
