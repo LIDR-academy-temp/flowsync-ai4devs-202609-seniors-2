@@ -1,26 +1,7 @@
-# Hallazgos
+# Hallazgos — Módulo 11
 
-Aquí van **las tres líneas** del ejercicio, una por cada punto de abajo. Es lo único que hay que
-traer hecho: un cambio de motor a medias con estas tres líneas escritas vale más que lo contrario,
-porque lo que se discute en el directo es dónde te chocaste.
+1. Tras aislar el requisito, fallaron 2 de los 7 tests funcionales nuevos y las 40 pruebas originales siguieron en verde. De los 6 tests unitarios nuevos, fallaron 2 y pasaron 4.
 
-Escribe **una sola línea por punto**, con tus palabras y con lo que mediste, no con lo que suponías.
+2. Pasaron S2, S3, S4, S6 y S7. S2, S3 y S6 pueden ser falsos verdes porque la comparación entre Date y string devuelve false incluso cuando la tarea debería estar vencida. S4 pasa correctamente por la validación de fecha nula. S7 demuestra que el PUT devuelve el vencimiento esperado antes y después del aplazamiento. Los tests unitarios confirmaron la incompatibilidad de tipos y la ausencia de validación del estado done.
 
-## 1. Las filas que cambian y la rama
-
-Cuántas filas cambian de valor en tu cambio de esquema, medido con una consulta, y en qué rama del
-árbol de reversibilidad cae. Si tu migración no toca datos, dilo tal cual: también es una respuesta.
-
--
-
-## 2. Lo que la batería de pruebas no podía ver
-
-Una cosa que la batería de pruebas no podía ver. Si no encontraste ninguna, escribe qué buscaste y dónde.
-
--
-
-## 3. Tu duda
-
-De qué dudaste, o qué no pudiste comprobar.
-
--
+3. La primera ejecución funcional produjo 5 fallos, 4 de ellos por la serialización de dueDate como timestamp ISO. Refiné las aserciones para aislar el requisito de vencimiento. No pude comprobar la transición completa de S5 porque falla su precondición. No modifiqué la implementación.
