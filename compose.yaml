@@ -50,5 +50,16 @@ services:
       retries: 30
       start_period: 5s
 
+  # Recolector OpenTelemetry local: el backend le manda trazas por OTLP/HTTP
+  # (4318) y las imprime en su log. 4317 es OTLP/gRPC.
+  observability:
+    image: otel/opentelemetry-collector-contrib:0.162.0
+    command: ['--config=/etc/otelcol-contrib/config.yaml']
+    ports:
+      - '4317:4317'
+      - '4318:4318'
+    volumes:
+      - ./observability/otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+
 volumes:
   db-data:
