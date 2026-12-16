@@ -60,6 +60,13 @@ export default defineRailway(() => {
       HOST: '0.0.0.0',
       LOG_LEVEL: 'info',
       SESSION_DRIVER: 'cookie',
+      // Las exige `start/env.ts`: sin ellas falla ya el `preDeploy`.
+      APP_NAME: 'flowsync-api',
+      APP_VERSION: '0.0.1',
+      APP_ENV: 'production',
+      // Aquí no hay recolector al que enviar trazas. Cuando lo haya, se quita
+      // esto y se declara OTEL_EXPORTER_OTLP_ENDPOINT.
+      OTEL_SDK_DISABLED: 'true',
       DB_HOST: db.env.RAILWAY_PRIVATE_DOMAIN,
       DB_PORT: '5432',
       // Referencias a las de `db`, no copias: si cambian allí, cambian aquí.

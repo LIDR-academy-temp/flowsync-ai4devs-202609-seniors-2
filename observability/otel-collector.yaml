@@ -1,0 +1,23 @@
+# Configuración del servicio `observability` de compose.yaml.
+
+receivers:
+  otlp:
+    protocols:
+      # 0.0.0.0 y no localhost: dentro del contenedor, localhost no recibiría lo
+      # que llega por los puertos publicados.
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  debug:
+    # Cada tramo con su traza, nombre, horas y atributos; el nivel por defecto
+    # solo muestra un recuento.
+    verbosity: detailed
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]
