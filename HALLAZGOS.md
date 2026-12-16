@@ -11,18 +11,18 @@ Escribe **una sola línea por punto**, con tus palabras y con lo que mediste, no
 Cuántas trazas distintas llegaron (`docker compose logs observability | grep "Trace ID" | sort -u | wc -l`)
 y qué tramo consumió más tiempo en la más lenta, con los datos que anotaste. Si no llegó ninguna, dilo.
 
--
+- 13
 
 ## 2. Qué cambiaste para que llegaran
 
 Qué cambiaste para conseguir que llegaran. Si al principio no aparecieron, explica cuál era el
 problema. Si funcionó al primer intento, indícalo también.
 
--
+- Nada, funcionó todo a la primera
 
 ## 3. Tu presupuesto de error
 
 Cuánto presupuesto de error obtuviste, en peticiones, y si te parece mucho o poco para un mes de
 uso real de FlowSync.
 
--
+- 200, supone el 1%, me parece poco. 

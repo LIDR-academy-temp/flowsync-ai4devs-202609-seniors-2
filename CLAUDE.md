@@ -35,6 +35,15 @@ Para consultar el esquema real hay un servidor MCP `dbhub` (DBHub 1.4.0 de Byteb
 
 La suite apunta a `db-test` por `backend/.env.test`, que AdonisJS carga solo con `NODE_ENV=test` y que pisa a `.env`. Como `db-test` es efímera, tras un `db-down` hay que volver a migrarla (`make migrate`).
 
+### Trazas (desde la raíz)
+
+El backend va instrumentado con `@adonisjs/otel` (`backend/otel.ts` y `backend/config/otel.ts`) y envía solo trazas, por OTLP sobre HTTP, al servicio `observability` de `compose.yaml` (configuración en `observability/otel-collector.yaml`). `import '../otel.js'` tiene que seguir siendo lo primero que carga `backend/bin/server.ts`: si se mueve, dejan de llegar trazas sin dar error. Con `NODE_ENV=test` no arranca, y en Railway está apagado con `OTEL_SDK_DISABLED`.
+
+```bash
+docker compose up -d observability    # recolector, en 4317 (gRPC) y 4318 (HTTP)
+docker compose logs -f observability  # las trazas, en detalle
+```
+
 ### Backend (`cd backend`)
 
 ```bash

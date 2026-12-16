@@ -22,14 +22,29 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Opus 5.5 xMedium
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
+Necesitamos instrumentar el backend con OpenTelemetry con el paquete oficial, envía las trazas a un servicio llamado observability que se ejecuta en Docker.
+La imagen Docker a implementar en el archivo compose.yml es 'otel/opentelemetry-collector-contrib:0.162.0'.
+Debe publicar los puertos 4317 y 4318 y tener un archivo de configuración con un receptor otlp para ambos protocolos y un exportador debug con verbosity: detailed en la pipeline.
 
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+No modifiques el frontend.
+No hagas commit, ni crees branch.
+
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:**  funcionó a la primera.
+
+
+## Prompt 2
+
+**Modelo:** Opus 5.5 xMedium
+**Herramienta:** Claude Code
+
+```
+escribe el SLO de la API en docs/slo/api.md
+```
+
+**Qué salió:**  funcionó a la primera.
