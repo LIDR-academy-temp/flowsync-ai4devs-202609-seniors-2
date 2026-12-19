@@ -113,3 +113,25 @@ rellena los @prompts.md teniendo en cuenta que se usa effort high
 ```
 
 **Qué salió:** este archivo.
+
+## Prompt 9
+
+**Modelo:** Opus 5.5, effort high
+**Herramienta:** Claude Code
+
+```text
+haz push y abre el pr contra el upstream s14/start
+```
+
+**Qué salió:** push al fork y PR #45 contra `s14/start`; la revisión adversarial encontró que el despliegue en Railway se rompía por las variables nuevas, una alerta ruidosa, una exclusión que no estaba en la consulta, la imagen sin versión fija y el correo de quien hace la petición que podía acabar en las trazas.
+
+## Prompt 10
+
+**Modelo:** Opus 5.5, effort high
+**Herramienta:** Claude Code
+
+```text
+corrige lo que se indica en la pr usar Imagen otel-contrib:0.162.0 + config debug en vez de otel-lgtm
+```
+
+**Qué salió:** `observability` pasa a `otel/opentelemetry-collector-contrib:0.162.0` con exportador `debug` en `detailed`; variables en Railway, `userContext: false`, alerta a 24 h con mínimo de 100 peticiones y exclusiones escritas en la regla del indicador.

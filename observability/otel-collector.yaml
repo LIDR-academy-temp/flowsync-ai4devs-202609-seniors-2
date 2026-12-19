@@ -1,0 +1,40 @@
+# Colector OpenTelemetry local del servicio `observability` (compose.yaml).
+#
+# Recibe OTLP por gRPC (4317) y por HTTP (4318) y escribe en su propio log lo que
+# le llega. No guarda nada: se lee con `docker compose logs observability`.
+#
+# - Trazas: exportador `debug` en `detailed`, que imprime cada tramo con su
+#   `Trace ID`, `Name`, `Kind`, `Start time`, `End time` y atributos (ruta,
+#   código, duración). Es lo que se usa para medir.
+# - Métricas y logs: el backend también los manda al mismo destino. Se aceptan
+#   para que el SDK no reciba un 404 en cada envío, pero solo se cuentan
+#   (`basic`), para no enterrar las trazas en el log.
+#
+# Los receptores escuchan en 0.0.0.0 porque las peticiones llegan desde fuera
+# del contenedor; quien limita el acceso es el `127.0.0.1:` de compose.yaml.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  debug:
+    verbosity: detailed
+  debug/recuento:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]
+    metrics:
+      receivers: [otlp]
+      exporters: [debug/recuento]
+    logs:
+      receivers: [otlp]
+      exporters: [debug/recuento]
