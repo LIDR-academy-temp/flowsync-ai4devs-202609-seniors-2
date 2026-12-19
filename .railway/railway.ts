@@ -68,6 +68,16 @@ export default defineRailway(() => {
       DB_PASSWORD: db.env.POSTGRES_PASSWORD,
       APP_URL: preserve(),
       APP_KEY: preserve(),
+      // Las exige `start/env.ts` desde que está `@adonisjs/otel`: sin ellas
+      // falla la validación de entorno, también en el `preDeploy`.
+      APP_NAME: 'flowsync-api',
+      APP_VERSION: '0.0.1',
+      APP_ENV: 'production',
+      // En producción no hay colector todavía: sin esto el SDK intentaría
+      // exportar a `localhost:4318` y llenaría el log de errores. Se quita, y
+      // se fija `OTEL_EXPORTER_OTLP_ENDPOINT`, cuando haya dónde mandar las
+      // trazas.
+      OTEL_SDK_DISABLED: 'true',
     },
   })
 
